@@ -67,7 +67,8 @@
           "Mod+F".maximize-column = {};
           "Mod+G".fullscreen-window = {};
           "Mod+Shift+F".toggle-window-floating = {};
-          
+          "Mod+Shift+Slash".show-hotkey-overlay = {};
+
           "Mod+C".center-column = {};
           "Mod+H".focus-column-left = {};
           "Mod+L".focus-column-right = {};
