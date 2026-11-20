@@ -58,6 +58,21 @@
             width = 2;
             active-color = "#A7C080"; #Accent green for Everforest
           };
+
+          # Sizes that Mod+Ctrl+H/J/K/L step through
+          preset-column-widths = [
+            { proportion = 1.0 / 8.0; }
+            { proportion = 1.0 / 4.0; }
+            { proportion = 1.0 / 2.0; }
+            { proportion = 3.0 / 4.0; }
+            { proportion = 1.0; }
+          ];
+          preset-window-heights = [
+            { proportion = 1.0 / 4.0; }
+            { proportion = 1.0 / 2.0; }
+            { proportion = 3.0 / 4.0; }
+            { proportion = 1.0; }
+          ];
         };
 
         binds = {
@@ -109,10 +124,14 @@
           "Mod+Shift+0".move-column-to-workspace = "w9";
 
           #App Window Size adjustment
-          "Mod+Ctrl+H".set-column-width = "-5%";
-          "Mod+Ctrl+L".set-column-width = "+5%";
-          "Mod+Ctrl+J".set-window-height = "-5%";
-          "Mod+Ctrl+K".set-window-height = "+5%";
+          "Mod+Ctrl+H".switch-preset-column-width-back = {};
+          "Mod+Ctrl+L".switch-preset-column-width = {};
+          "Mod+Ctrl+J".switch-preset-window-height-back = {};
+          "Mod+Ctrl+K".switch-preset-window-height = {};
+          "Mod+Ctrl+Left".switch-preset-column-width-back = {};
+          "Mod+Ctrl+Right".switch-preset-column-width = {};
+          "Mod+Ctrl+Down".switch-preset-window-height-back = {};
+          "Mod+Ctrl+Up".switch-preset-window-height = {};
 
           "Mod+WheelScrollDown".focus-column-left = {};
           "Mod+WheelScrollUp".focus-column-right = {};
