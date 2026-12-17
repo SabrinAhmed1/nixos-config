@@ -72,6 +72,13 @@
     # Enable Tailscale
     services.tailscale.enable = true;
 
+    # Stay awake when the lid is closed (battery, AC and docked)
+    services.logind.settings.Login = {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchDocked = "ignore";
+    };
+
     # Framework 12 tablet mode.
     boot.initrd.kernelModules = [ "pinctrl_tigerlake" ];
     hardware.sensor.iio.enable = true;
