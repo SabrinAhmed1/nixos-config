@@ -1,5 +1,5 @@
 {self, inputs, ...}: {
-  flake.nixosModules.nixosFW12Configuration  = { pkgs, lib, ... }: {
+  flake.nixosModules.nixosFW12Configuration  = { config, pkgs, lib, ... }: {
     imports =
       [ # Include the results of the hardware scan.
         self.nixosModules.nixosFW12Hardware
@@ -78,6 +78,43 @@
       HandleLidSwitchExternalPower = "ignore";
       HandleLidSwitchDocked = "ignore";
     };
+
+    # Monthly automatic update. First flake-lock-update bumps flake.lock in
+    # this repo (as sabrin, so the file stays yours), then nixos-upgrade
+    # builds the result as the default for the next boot (no live switch).
+    system.autoUpgrade = {
+      enable = true;
+      flake = "/home/sabrin/nixos-config#nixosFW12";
+      operation = "boot";
+      dates = "monthly";
+      persistent = true; # run at next boot if the laptop was off at the time
+      randomizedDelaySec = "45min";
+    };
+    systemd.services.flake-lock-update = {
+      description = "Update flake.lock in ~/nixos-config";
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "sabrin";
+        WorkingDirectory = "/home/sabrin/nixos-config";
+      };
+      path = [ config.nix.package pkgs.git ];
+      script = "nix flake update";
+    };
+    systemd.services.nixos-upgrade = {
+      requires = [ "flake-lock-update.service" ];
+      after = [ "flake-lock-update.service" ];
+    };
+
+    # Weekly cleanup: delete system generations older than 30 days (the
+    # current one is always kept), then any store paths nothing uses anymore.
+    nix.gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+    nix.optimise.automatic = true; # hard-link identical files in the store
 
     # Framework 12 tablet mode.
     boot.initrd.kernelModules = [ "pinctrl_tigerlake" ];
