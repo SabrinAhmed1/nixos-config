@@ -6,6 +6,7 @@
         self.nixosModules.niri
         self.nixosModules.kitty
         self.nixosModules.bitwarden
+        self.nixosModules.krita
       ];
 
     # Enable Bluetooth support and power it on at boot
@@ -185,7 +186,6 @@
       self.packages.${pkgs.stdenv.hostPlatform.system}.myNoctalia
       wvkbd
       iio-niri
-      krita
       vesktop
       nwg-look
       localsend
