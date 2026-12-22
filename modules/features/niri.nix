@@ -11,6 +11,13 @@
       inherit pkgs; 
       settings = {
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
+
+        # Square corners: ask apps to drop their own rounded title bars, and
+        # keep niri's window corners (and so the focus ring) at 0.
+        prefer-no-csd = true;
+        window-rules = [
+          { geometry-corner-radius = 0; }
+        ];
         spawn-at-startup = [
           [ (lib.getExe pkgs.kanshi) "-c" "${./kanshi.conf}" ]
           [ (lib.getExe self'.packages.myNoctalia) ]
@@ -78,11 +85,12 @@
         binds = {
           "Mod+Return".spawn-sh = (lib.getExe self'.packages.myKitty);
           "Mod+Q".close-window = {};
-          "Mod+S".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
+          "Mod+S".spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg panel-toggle launcher";
           "Mod+F".maximize-column = {};
           "Mod+G".fullscreen-window = {};
           "Mod+Shift+F".toggle-window-floating = {};
           "Mod+Shift+Slash".show-hotkey-overlay = {};
+          "Mod+Shift+P".power-off-monitors = {};
 
           "Mod+C".center-column = {};
           "Mod+H".focus-column-left = {};
@@ -143,8 +151,8 @@
           "XF86AudioMute".spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
 
           # Brightness Control
-          "XF86MonBrightnessUp".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call brightness increase";
-          "XF86MonBrightnessDown".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call brightness decrease";
+          "XF86MonBrightnessUp".spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg brightness-up";
+          "XF86MonBrightnessDown".spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg brightness-down";
           
           # Screenshot
           "Print".screenshot = {};
