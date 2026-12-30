@@ -86,6 +86,8 @@ let
     managed = builtins.toFile "vesktop-managed.json" (builtins.toJSON {
         theme = themeName;
         vesktop = {
+            # Electron rounds the window itself; the theme can't reach that.
+            enableRoundedCorners = false;
             splashTheming = true;
             splashColor = d.fg;
             splashBackground = h.bg_dim;
