@@ -45,8 +45,12 @@ let
             --radius-round: 0px;
         }
         *, *::before, *::after { border-radius: 0 !important; }
-        /* Server icons are rounded by an SVG mask, not border-radius. */
-        [class*="guilds_"] foreignObject { mask: none !important; }
+        /* Server icons and avatars are rounded by SVG masks, not border-radius. */
+        [class*="guilds_"] foreignObject,
+        foreignObject[mask*="avatar"],
+        [class*="avatar"] foreignObject { mask: none !important; }
+        /* Avatar decorations are drawn for round avatars. */
+        [class*="avatarDecoration"] { display: none !important; }
 
         :root {
             --colors: on;
