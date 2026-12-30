@@ -7,6 +7,10 @@
         self.nixosModules.kitty
         self.nixosModules.bitwarden
         self.nixosModules.krita
+        self.nixosModules.firefox
+        self.nixosModules.vscode
+        self.nixosModules.xournalpp
+        self.nixosModules.vesktop
       ];
 
     # Enable Bluetooth support and power it on at boot
@@ -162,7 +166,6 @@
     };
 
     # Allow programs
-    programs.firefox.enable = true;
     programs.steam.enable = true;
     programs.nix-ld.enable = true;
     # Allow unfree packages
@@ -170,7 +173,6 @@
 
     # Installed packages
     environment.systemPackages = with pkgs; [
-      xournalpp
       pkgs.modrinth-app
       pkgs.kdePackages.qtsensors
       everforest-gtk-theme
@@ -186,12 +188,10 @@
       self.packages.${pkgs.stdenv.hostPlatform.system}.myNoctalia
       wvkbd
       iio-niri
-      vesktop
       nwg-look
       localsend
       google-chrome
       pkgs.zoom-us
-      vscode.fhs
     ];
   
 
