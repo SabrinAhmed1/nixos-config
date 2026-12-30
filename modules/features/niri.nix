@@ -1,4 +1,4 @@
-{ self, inputs, ... }: {
+{ self, inputs, config, ... }: {
   flake.nixosModules.niri = { pkgs, lib, config, ... }: {
     programs.niri = {
       enable = true;
@@ -61,7 +61,7 @@
 
           focus-ring = {
             width = 2;
-            active-color = "#A7C080"; #Accent green for Everforest
+            active-color = config.palette.dark.${config.palette.accent};
           };
 
           # Sizes that Mod+Ctrl+H/J/K/L step through
