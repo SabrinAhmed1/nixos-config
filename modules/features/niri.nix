@@ -23,7 +23,6 @@
           [ (lib.getExe self'.packages.myNoctalia) ]
         ];
 
-        # Fallback for outputs
         outputs = {
           "eDP-1" = {
             scale = 1.5;
@@ -34,7 +33,6 @@
           tablet-mode-on.spawn = ["sh" "-c" "wvkbd-mobintl --hidden --auto & iio-niri listen"];
           tablet-mode-off.spawn = ["pkill" "wvkbd|iio-niri"];
         };
-
 
         input = {
           focus-follows-mouse = {};
@@ -108,7 +106,6 @@
           "Mod+Shift+K".move-window-up = {};
           "Mod+Shift+J".move-window-down = {};
 
-          # Workspace hotkeys
           "Mod+1".focus-workspace = "w0";
           "Mod+2".focus-workspace = "w1";
           "Mod+3".focus-workspace = "w2";
@@ -131,7 +128,6 @@
           "Mod+Shift+9".move-column-to-workspace = "w8";
           "Mod+Shift+0".move-column-to-workspace = "w9";
 
-          #App Window Size adjustment
           "Mod+Ctrl+H".switch-preset-column-width-back = {};
           "Mod+Ctrl+L".switch-preset-column-width = {};
           "Mod+Ctrl+J".switch-preset-window-height-back = {};
@@ -145,16 +141,13 @@
           "Mod+WheelScrollUp".focus-column-right = {};
           "Mod+Ctrl+WheelScrollDown".focus-workspace-down = {};
           "Mod+Ctrl+WheelScrollUp".focus-workspace-up = {};
-          # Audio Control
           "XF86AudioRaiseVolume".spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+";
           "XF86AudioLowerVolume".spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-";
           "XF86AudioMute".spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
 
-          # Brightness Control
           "XF86MonBrightnessUp".spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg brightness-up";
           "XF86MonBrightnessDown".spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg brightness-down";
           
-          # Screenshot
           "Print".screenshot = {};
           "Ctrl+Print".screenshot-screen = {};
           "Alt+Print".screenshot-window = {};
