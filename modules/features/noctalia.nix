@@ -41,9 +41,9 @@ in {
         shell = {
           font_family = "Minecraft";
           corner_radius_scale = 0.0; # square corners on panels, launcher, notifications, OSD
-          circular_avatar = false; # square avatar too
+          circular_avatar = false;
           avatar_path = "/home/sabrin/.face";
-          clipboard_enabled = false; # clipboard history was off in v4
+          clipboard_enabled = false;
           animation.enabled = false;
           shadow.direction = "down_right";
         };
@@ -64,7 +64,6 @@ in {
           edge_smoothness = 0.05;
           transition_on_startup = true;
           automation.enabled = false;
-          # v5 doesn't read v4's remembered wallpaper, so name it here
           default.path = "/home/sabrin/Pictures/Wallpapers/studio_ghibli_by_albertov_dbxgvqf.png";
         };
 
@@ -107,7 +106,7 @@ in {
 
         bar.main = {
           position = "top";
-          thickness = 28; # v4 "compact" density
+          thickness = 28;
           background_opacity = 0.93;
           margin_ends = 0;
           margin_edge = 0;
@@ -133,7 +132,6 @@ in {
             format = "{:%-I:%M %p %a, %b %d}";
             tooltip_format = "{:%-I:%M %p %a, %b %d}";
           };
-          # v4's single SystemMonitor widget is one widget per stat in v5
           cpu = { type = "sysmon"; stat = "cpu_usage"; };
           cpu_temp = { type = "sysmon"; stat = "cpu_temp"; };
           ram = { type = "sysmon"; stat = "ram_used"; };
@@ -161,10 +159,9 @@ in {
             hide_passive = false;
           };
           battery.display_mode = "graphic";
-          # v4 showed these values on hover only
           volume.peek = true;
           brightness.peek = true;
-          network.peek = true; # replaces the v4 VPN widget; shows VPN status too
+          network.peek = true; # also shows VPN status
         };
       };
 
