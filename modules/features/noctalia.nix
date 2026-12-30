@@ -1,4 +1,27 @@
-{ self, inputs, ... }: {
+{ self, inputs, config, ... }:
+let
+  palette = config.palette;
+
+  scheme = v: terminal: { onSurface }: {
+    mPrimary = v.${palette.accent};
+    mOnPrimary = v.medium.bg_dim;
+    mSecondary = v.fg;
+    mOnSecondary = v.medium.bg_dim;
+    mTertiary = v.grey2;
+    mOnTertiary = v.medium.bg_dim;
+    mError = v.red;
+    mOnError = v.medium.bg_dim;
+    mSurface = v.medium.bg_dim;
+    mOnSurface = onSurface;
+    mSurfaceVariant = v.medium.bg0;
+    mOnSurfaceVariant = v.fg;
+    mOutline = v.grey0;
+    mShadow = v.medium.bg3;
+    mHover = v.${palette.accent};
+    mOnHover = v.medium.bg_dim;
+    inherit terminal;
+  };
+in {
   perSystem = { pkgs, ... }: {
     # Noctalia v5. Written to $NOCTALIA_CONFIG_HOME/noctalia/settings.toml.
     # Changes made in the Settings app are saved separately in
@@ -145,79 +168,12 @@
         };
       };
 
-      # Everforest, as v4 downloaded it (v4 color scheme format, which v5 accepts).
-      colors = builtins.fromJSON ''
-        {
-          "dark": {
-            "mPrimary": "#A7C080",
-            "mOnPrimary": "#232A2E",
-            "mSecondary": "#D3C6AA",
-            "mOnSecondary": "#232A2E",
-            "mTertiary": "#9DA9A0",
-            "mOnTertiary": "#232A2E",
-            "mError": "#E67E80",
-            "mOnError": "#232A2E",
-            "mSurface": "#232A2E",
-            "mOnSurface": "#859289",
-            "mSurfaceVariant": "#2D353B",
-            "mOnSurfaceVariant": "#D3C6AA",
-            "mOutline": "#7A8478",
-            "mShadow": "#475258",
-            "mHover": "#A7C080",
-            "mOnHover": "#232A2E",
-            "terminal": {
-              "foreground": "#d3c6aa",
-              "background": "#1e2326",
-              "selectionFg": "#d3c6aa",
-              "selectionBg": "#4c3743",
-              "cursorText": "#4c3743",
-              "cursor": "#e69875",
-              "normal": {
-                "black": "#7a8478", "red": "#e67e80", "green": "#a7c080", "yellow": "#dbbc7f",
-                "blue": "#7fbbb3", "magenta": "#d699b6", "cyan": "#83c092", "white": "#f2efdf"
-              },
-              "bright": {
-                "black": "#a6b0a0", "red": "#f85552", "green": "#8da101", "yellow": "#dfa000",
-                "blue": "#3a94c5", "magenta": "#df69ba", "cyan": "#35a77c", "white": "#fffbef"
-              }
-            }
-          },
-          "light": {
-            "mPrimary": "#434F55",
-            "mOnPrimary": "#D3C6AA",
-            "mSecondary": "#232a2e",
-            "mOnSecondary": "#D3C6AA",
-            "mTertiary": "#333c43",
-            "mOnTertiary": "#9DA9A0",
-            "mError": "#E66868",
-            "mOnError": "#9DA9A0",
-            "mSurface": "#9DA9A0",
-            "mOnSurface": "#232A2E",
-            "mSurfaceVariant": "#BEC5B2",
-            "mOnSurfaceVariant": "#333C43",
-            "mOutline": "#232A2E",
-            "mShadow": "#ECF5ED",
-            "mHover": "#333c43",
-            "mOnHover": "#9DA9A0",
-            "terminal": {
-              "foreground": "#5c6a72",
-              "background": "#efebd4",
-              "selectionFg": "#5c6a72",
-              "selectionBg": "#eaedc8",
-              "cursorText": "#eaedc8",
-              "cursor": "#f57d26",
-              "normal": {
-                "black": "#7a8478", "red": "#e67e80", "green": "#9ab373", "yellow": "#c1a266",
-                "blue": "#7fbbb3", "magenta": "#d699b6", "cyan": "#83c092", "white": "#b2af9f"
-              },
-              "bright": {
-                "black": "#a6b0a0", "red": "#f85552", "green": "#8da101", "yellow": "#dfa000",
-                "blue": "#3a94c5", "magenta": "#df69ba", "cyan": "#35a77c", "white": "#fffbef"
-              }
-            }
-          }
-        }
-      '';
+      # Noctalia's v4 scheme format, which v5 accepts.
+      colors = {
+        dark = scheme palette.dark palette.terminal.dark { onSurface = palette.dark.grey1; };
+        # Everforest's light greys are too pale for body text.
+        light = scheme palette.light palette.terminal.light { onSurface = palette.light.fg; };
+      };
     };
   };
 }
