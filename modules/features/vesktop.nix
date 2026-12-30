@@ -45,6 +45,8 @@ let
             --radius-round: 0px;
         }
         *, *::before, *::after { border-radius: 0 !important; }
+        /* Server icons are rounded by an SVG mask, not border-radius. */
+        [class*="guilds_"] foreignObject { mask: none !important; }
 
         :root {
             --colors: on;
