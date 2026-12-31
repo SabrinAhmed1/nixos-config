@@ -6,7 +6,25 @@
     };
   };
 
-  perSystem = { pkgs, lib, self', ... }: {
+  perSystem = { pkgs, lib, self', ... }: let
+    # With external monitors connected, closing the lid makes niri turn off the laptop
+    # screen and move its workspaces to another monitor, but that monitor keeps showing
+    # its own workspace. Focus the window you were last using so it comes into view.
+    focusLastWindow = pkgs.writeShellApplication {
+      name = "niri-focus-last-window";
+      runtimeInputs = [ pkgs.niri pkgs.jq ];
+      text = ''
+        id=$(niri msg -j windows | jq -r '
+          map(select(.focus_timestamp != null))
+          | max_by([.focus_timestamp.secs, .focus_timestamp.nanos])
+          | select(. != null and (.is_focused | not))
+          | .id')
+        if [ -n "$id" ]; then
+          niri msg action focus-window --id "$id"
+        fi
+      '';
+    };
+  in {
     packages.myNiri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs; 
       settings = {
@@ -32,6 +50,7 @@
         switch-events = {
           tablet-mode-on.spawn = ["sh" "-c" "wvkbd-mobintl --hidden --auto & iio-niri listen"];
           tablet-mode-off.spawn = ["pkill" "wvkbd|iio-niri"];
+          lid-close.spawn = [ (lib.getExe focusLastWindow) ];
         };
 
         input = {
@@ -112,10 +131,6 @@
           "Mod+4".focus-workspace = "w3";
           "Mod+5".focus-workspace = "w4";
           "Mod+6".focus-workspace = "w5";
-          "Mod+7".focus-workspace = "w6";
-          "Mod+8".focus-workspace = "w7";
-          "Mod+9".focus-workspace = "w8";
-          "Mod+0".focus-workspace = "w9";
 
           "Mod+Shift+1".move-column-to-workspace = "w0";
           "Mod+Shift+2".move-column-to-workspace = "w1";
@@ -123,10 +138,6 @@
           "Mod+Shift+4".move-column-to-workspace = "w3";
           "Mod+Shift+5".move-column-to-workspace = "w4";
           "Mod+Shift+6".move-column-to-workspace = "w5";
-          "Mod+Shift+7".move-column-to-workspace = "w6";
-          "Mod+Shift+8".move-column-to-workspace = "w7";
-          "Mod+Shift+9".move-column-to-workspace = "w8";
-          "Mod+Shift+0".move-column-to-workspace = "w9";
 
           "Mod+Ctrl+H".switch-preset-column-width-back = {};
           "Mod+Ctrl+L".switch-preset-column-width = {};
@@ -162,10 +173,6 @@
           "w3" = settings;
           "w4" = settings;
           "w5" = settings;
-          "w6" = settings;
-          "w7" = settings;
-          "w8" = settings;
-          "w9" = settings;
         };
         
       };
