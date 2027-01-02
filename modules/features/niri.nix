@@ -7,20 +7,13 @@
   };
 
   perSystem = { pkgs, lib, self', ... }: let
-    # With external monitors connected, closing the lid makes niri turn off the laptop
-    # screen and move its workspaces to another monitor, but that monitor keeps showing
-    # its own workspace. Focus the window you were last using so it comes into view.
-    focusLastWindow = pkgs.writeShellApplication {
-      name = "niri-focus-last-window";
+    focusLastUsedWindow = pkgs.writeShellApplication {
+      name = "niri-focus-last-used-window";
       runtimeInputs = [ pkgs.niri pkgs.jq ];
       text = ''
-        id=$(niri msg -j windows | jq -r '
-          map(select(.focus_timestamp != null))
-          | max_by([.focus_timestamp.secs, .focus_timestamp.nanos])
-          | select(. != null and (.is_focused | not))
-          | .id')
-        if [ -n "$id" ]; then
-          niri msg action focus-window --id "$id"
+        last_used=$(niri msg -j windows | jq 'max_by(.focus_timestamp | [.secs, .nanos])')
+        if [ "$last_used" != null ] && [ "$(jq .is_focused <<< "$last_used")" = false ]; then
+          niri msg action focus-window --id "$(jq .id <<< "$last_used")"
         fi
       '';
     };
@@ -50,7 +43,7 @@
         switch-events = {
           tablet-mode-on.spawn = ["sh" "-c" "wvkbd-mobintl --hidden --auto & iio-niri listen"];
           tablet-mode-off.spawn = ["pkill" "wvkbd|iio-niri"];
-          lid-close.spawn = [ (lib.getExe focusLastWindow) ];
+          lid-close.spawn = [ (lib.getExe focusLastUsedWindow) ];
         };
 
         input = {
